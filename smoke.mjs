@@ -330,10 +330,10 @@ try {
     }
   })
   const EXPECTED_DEMOS = [
-    'https://adnanmehraj2006.github.io/CardShield/',
-    'http://1clickos.blogspot.com/',
-    'https://adnanmehraj2006.github.io/StreamVerse/',
-    'https://adnanmehraj2006.github.io/LawMitra-Ai/',
+    'https://cardshield.pages.dev/',
+    'https://1clickos.pages.dev/',
+    'https://stream-verse.pages.dev/',
+    'https://lawmitra-ai.in/',
   ]
   report('demo buttons: exactly 4', demos.count === 4)
   report(
