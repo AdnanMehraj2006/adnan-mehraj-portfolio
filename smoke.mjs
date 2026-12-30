@@ -343,35 +343,60 @@ try {
     demos.hrefs.join(' | '),
   )
   report('demo links open safely (new tab + rel)', demos.counts)
-  report('source buttons preserved for all 6 projects', demos.sources === 6)
+  report('source buttons preserved for all 7 projects', demos.sources === 7)
 
-  // ClipMind v1.0.0 release
+  // RustZip v1.0.0 (first project) + ClipMind v1.0.0 releases
   const release = await page.evaluate(() => {
-    const anchor = document.querySelector('.project-card__action--release')
-    const badge = document.querySelector('.project-card__release-badge')
+    const anchors = Array.from(document.querySelectorAll('.project-card__action--release'))
+    const badges = Array.from(document.querySelectorAll('.project-card__release-badge'))
+    const firstCard = document.querySelector('.project-card')
+    const firstCardName = firstCard?.querySelector('.project-card__name')?.textContent.trim() ?? ''
+    const clipmindAnchor = anchors.find((a) => a.getAttribute('href')?.includes('/ClipMind/'))
+    const rustzipAnchor = anchors.find((a) => a.getAttribute('href')?.includes('/RustZip/'))
     return {
-      count: document.querySelectorAll('.project-card__action--release').length,
-      href: anchor ? anchor.getAttribute('href') : null,
-      target: anchor ? anchor.getAttribute('target') : null,
-      rel: anchor ? anchor.getAttribute('rel') || '' : '',
-      text: anchor ? anchor.textContent.trim() : '',
-      badgeText: badge ? badge.textContent.trim() : '',
-      badgeCount: document.querySelectorAll('.project-card__release-badge').length,
+      firstCardName,
+      count: anchors.length,
+      badgeCount: badges.length,
+      rustzipHref: rustzipAnchor ? rustzipAnchor.getAttribute('href') : null,
+      rustzipTarget: rustzipAnchor ? rustzipAnchor.getAttribute('target') : null,
+      rustzipRel: rustzipAnchor ? rustzipAnchor.getAttribute('rel') || '' : '',
+      rustzipText: rustzipAnchor ? rustzipAnchor.textContent.trim() : '',
+      clipmindHref: clipmindAnchor ? clipmindAnchor.getAttribute('href') : null,
+      clipmindTarget: clipmindAnchor ? clipmindAnchor.getAttribute('target') : null,
+      clipmindRel: clipmindAnchor ? clipmindAnchor.getAttribute('rel') || '' : '',
+      clipmindText: clipmindAnchor ? clipmindAnchor.textContent.trim() : '',
+      allBadgesValid: badges.every(
+        (b) => b.textContent.includes('RELEASED') && b.textContent.includes('v1.0.0'),
+      ),
     }
   })
+  const RUSTZIP_RELEASE_URL = 'https://github.com/AdnanMehraj2006/RustZip/releases/tag/v1.0.0'
   const RELEASE_URL = 'https://github.com/AdnanMehraj2006/ClipMind/releases/tag/v1.0.0'
-  report('clipmind release button: exactly 1', release.count === 1)
-  report('clipmind release URL matches', release.href === RELEASE_URL, release.href ?? 'missing')
+  report('RustZip is the first project', release.firstCardName === 'RustZip', release.firstCardName)
+  report('release buttons: exactly 2 (RustZip + ClipMind)', release.count === 2)
+  report(
+    'rustzip release URL matches',
+    release.rustzipHref === RUSTZIP_RELEASE_URL,
+    release.rustzipHref ?? 'missing',
+  )
+  report(
+    'rustzip release opens safely (new tab + rel)',
+    release.rustzipTarget === '_blank' && release.rustzipRel.includes('noopener'),
+  )
+  report('rustzip release label correct', release.rustzipText === 'Download v1.0.0')
+  report(
+    'clipmind release URL matches',
+    release.clipmindHref === RELEASE_URL,
+    release.clipmindHref ?? 'missing',
+  )
   report(
     'clipmind release opens safely (new tab + rel)',
-    release.target === '_blank' && release.rel.includes('noopener'),
+    release.clipmindTarget === '_blank' && release.clipmindRel.includes('noopener'),
   )
-  report('clipmind release label correct', release.text === 'Download v1.0.0')
+  report('clipmind release label correct', release.clipmindText === 'Download v1.0.0')
   report(
-    'clipmind RELEASED badge present',
-    release.badgeCount === 1 &&
-      release.badgeText.includes('RELEASED') &&
-      release.badgeText.includes('v1.0.0'),
+    'RELEASED v1.0.0 badges present on both',
+    release.badgeCount === 2 && release.allBadgesValid,
   )
 
   const clipmindSource = await page.evaluate(() => {

@@ -6,6 +6,50 @@ import './ProjectPreviews.css'
  * mockups, not screenshots of the real applications.
  */
 
+function ArchiveMock() {
+  return (
+    <div className="pv pv--archive">
+      <div className="pv-window">
+        <div className="pv-bar">
+          <span className="pv-dots">
+            <i /><i /><i />
+          </span>
+          <span className="pv-bar-title">RustZip</span>
+        </div>
+        <div className="pv-body">
+          <div className="pv-search">
+            <span className="pv-search-icon" />
+            <span className="pv-search-line" />
+          </div>
+          <div className="pv-list">
+            <div className="pv-item">
+              <span className="pv-item-type">ZIP</span>
+              <span className="pv-item-line w80" />
+            </div>
+            <div className="pv-item">
+              <span className="pv-item-type">7Z</span>
+              <span className="pv-item-line w60" />
+            </div>
+            <div className="pv-item">
+              <span className="pv-item-type">ZST</span>
+              <span className="pv-item-line w70" />
+            </div>
+            <div className="pv-item">
+              <span className="pv-item-type">ISO</span>
+              <span className="pv-item-line w50" />
+            </div>
+          </div>
+          <div className="pv-panel">
+            <span className="pv-panel-title">Formats</span>
+            <span className="pv-panel-row w90" />
+            <span className="pv-panel-row w70" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ClipboardMock() {
   return (
     <div className="pv pv--clipboard">
@@ -181,6 +225,8 @@ function DsaMock() {
 
 export function ProjectPreview({ kind }: { kind: ProjectPreviewKind }) {
   switch (kind) {
+    case 'archive':
+      return <ArchiveMock />
     case 'clipboard':
       return <ClipboardMock />
     case 'legal':

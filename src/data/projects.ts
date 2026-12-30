@@ -1,4 +1,5 @@
 export type ProjectPreviewKind =
+  | 'archive'
   | 'clipboard'
   | 'legal'
   | 'player'
@@ -22,6 +23,33 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'rustzip',
+    name: 'RustZip',
+    category: 'Windows Archive Manager',
+    tagline: 'Fast, lightweight archives. Zero telemetry.',
+    description:
+      'RustZip is a lightweight Windows archive manager (~4.2 MB) built using Rust and Tauri v2, designed for fast compression and extraction, efficient resource usage, and a modern desktop experience.',
+    stack: ['Rust', 'Tauri v2', 'Windows API', 'AES-256', 'CLI'],
+    highlights: [
+      'ZIP, 7Z, TAR, GZ, ZST, XZ and BZ2 support',
+      'Split archives and self-extracting archives (SFX)',
+      'RAR and ISO support with mount-free ISO/UDF reader (>4 GB)',
+      'Windows right-click context menu & multi-select compression',
+      'Smart format hints, automatic open queue & live search',
+      'AES-256 password prompt with visibility toggle',
+      'Dark/light themes, CLI support & zero telemetry',
+      '64 MB benchmark: ZIP creation 54.6 MB/s (7-Zip: 43.1 MB/s)',
+      '64 MB benchmark: TAR.ZST creation ~10× faster; TAR.GZ extraction 807 MB/s',
+    ],
+    repo: 'https://github.com/AdnanMehraj2006/RustZip',
+    release: {
+      version: 'v1.0.0',
+      url: 'https://github.com/AdnanMehraj2006/RustZip/releases/tag/v1.0.0',
+    },
+    featured: true,
+    preview: 'archive',
+  },
   {
     id: 'clipmind',
     name: 'ClipMind',

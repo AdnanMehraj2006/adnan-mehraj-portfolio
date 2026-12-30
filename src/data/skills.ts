@@ -20,6 +20,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'Java', status: 'demonstrated', relatedProjects: ['dsa'] },
       { name: 'JavaScript', status: 'demonstrated', relatedProjects: ['lawmitra', 'streamverse', 'cardshield', '1clickos'] },
+      { name: 'Rust', status: 'demonstrated', relatedProjects: ['rustzip'] },
       { name: 'Data Structures & Algorithms', status: 'learning', relatedProjects: ['dsa'] },
     ],
   },
@@ -39,6 +40,8 @@ export const skillGroups: SkillGroup[] = [
       { name: 'C#', status: 'demonstrated', relatedProjects: ['clipmind'] },
       { name: 'WPF', status: 'demonstrated', relatedProjects: ['clipmind'] },
       { name: '.NET', status: 'demonstrated', relatedProjects: ['clipmind'] },
+      { name: 'Tauri v2', status: 'demonstrated', relatedProjects: ['rustzip'] },
+      { name: 'Windows API', status: 'demonstrated', relatedProjects: ['rustzip', 'clipmind'] },
     ],
   },
   {
@@ -74,6 +77,7 @@ export const skillGroups: SkillGroup[] = [
         status: 'demonstrated',
         relatedProjects: ['clipmind', 'lawmitra', 'streamverse', 'cardshield'],
       },
+      { name: 'CLI', status: 'demonstrated', relatedProjects: ['rustzip'] },
     ],
   },
   {
