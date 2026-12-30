@@ -5,6 +5,7 @@
 }
 
 .projects__grid--featured {
+  grid-template-columns: repeat(2, 1fr);
   margin-bottom: var(--grid-gap);
 }
 
