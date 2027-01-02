@@ -1,14 +1,11 @@
-import { Suspense, lazy } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
+import profileImg from '../assets/profile.png'
 import { siteConfig } from '../config/site'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { ErrorBoundary } from './ErrorBoundary'
 import { Button } from './ui/Button'
 import { Magnetic } from './ui/Magnetic'
 import './Hero.css'
-
-const HeroScene = lazy(() => import('./HeroScene').then((m) => ({ default: m.HeroScene })))
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -18,17 +15,27 @@ export function Hero() {
   return (
     <section id="home" className="hero tech-grid-fade">
       <div className="container hero__grid">
-        <div className="hero__scene" aria-hidden="true">
-          {reducedMotion ? (
-            <div className="hero__scene-fallback" />
-          ) : (
-            <ErrorBoundary fallback={<div className="hero__scene-fallback" />}>
-              <Suspense fallback={<div className="hero__scene-fallback" />}>
-                <HeroScene />
-              </Suspense>
-            </ErrorBoundary>
-          )}
-        </div>
+        <motion.div
+          className="hero__media"
+          initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.75, ease, delay: 0.14 }}
+        >
+          <div className="hero__portrait-glow" aria-hidden="true" />
+          <div className="hero__portrait-frame">
+            <img
+              src={profileImg}
+              alt={`${siteConfig.heroName} profile portrait`}
+              className="hero__portrait-img"
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              onDragStart={(e) => e.preventDefault()}
+              onContextMenu={(e) => e.preventDefault()}
+            />
+            <div className="hero__portrait-overlay" aria-hidden="true" />
+          </div>
+        </motion.div>
         <div className="hero__content">
           <motion.div
             className="hero__kicker"

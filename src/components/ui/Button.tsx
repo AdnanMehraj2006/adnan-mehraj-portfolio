@@ -9,6 +9,9 @@ interface ButtonProps {
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void
   className?: string
   'aria-label'?: string
+  'aria-disabled'?: boolean
+  disabled?: boolean
+  title?: string
   external?: boolean
 }
 
@@ -18,6 +21,7 @@ export function Button({
   href,
   onClick,
   className = '',
+  disabled,
   external,
   ...rest
 }: ButtonProps) {
@@ -37,7 +41,7 @@ export function Button({
   }
 
   return (
-    <button type="button" className={classes} onClick={onClick} {...rest}>
+    <button type="button" className={classes} onClick={onClick} disabled={disabled} {...rest}>
       {children}
     </button>
   )

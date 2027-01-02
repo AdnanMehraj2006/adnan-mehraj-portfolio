@@ -109,16 +109,19 @@ export function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          {/* Resume / CV: silent no-op while no URL is configured. */}
+          {/* Resume / CV: non-clickable while no URL is configured. */}
           <Button
             variant="nav"
             className="navbar__resume"
             aria-label="Resume / CV"
+            disabled={!hasResume}
+            aria-disabled={!hasResume}
+            title={!hasResume ? 'Resume coming soon' : undefined}
             onClick={() => {
-              void downloadResume()
+              if (hasResume) void downloadResume()
             }}
           >
-            {hasResume ? 'Resume / CV' : 'Resume / CV'}
+            Resume / CV
           </Button>
 
           <button
@@ -152,7 +155,16 @@ export function Navbar() {
               </a>
             ))}
             <div className="navbar__mobresume">
-              <Button variant="primary" className="navbar__mobresume-btn">
+              <Button
+                variant="primary"
+                className="navbar__mobresume-btn"
+                disabled={!hasResume}
+                aria-disabled={!hasResume}
+                title={!hasResume ? 'Resume coming soon' : undefined}
+                onClick={() => {
+                  if (hasResume) void downloadResume()
+                }}
+              >
                 Resume / CV
               </Button>
             </div>
